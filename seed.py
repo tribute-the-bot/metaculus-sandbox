@@ -5,7 +5,7 @@ from users.models import User
 from projects.models import Project
 from projects.permissions import ObjectPermission
 from posts.models import Post
-from questions.models import Question, GroupOfQuestions
+from questions.models import Question, GroupOfQuestions, Conditional
 
 now = timezone.now()
 bot = User.objects.create_user(username="testbot", email="b@example.invalid", password="x", is_bot=True)
@@ -21,8 +21,9 @@ def q(title, type, group=None, **kw):
         scheduled_close_time=now + td(days=20), scheduled_resolve_time=now + td(days=30),
         cp_reveal_time=now + td(days=2), **kw)
 
-def post(title, question=None, group=None):
+def post(title, question=None, group=None, conditional=None):
     p = Post.objects.create(title=title, author=bot, question=question, group_of_questions=group,
+        conditional=conditional,
         default_project=t, curation_status=Post.CurationStatus.APPROVED, published_at=now - td(days=1),
         open_time=now - td(days=1), scheduled_close_time=now + td(days=20),
         scheduled_resolve_time=now + td(days=30))
@@ -43,4 +44,10 @@ g = GroupOfQuestions.objects.create(**text)
 for i, n in enumerate(["g1", "g2", "g3", "g4", "g5"]):
     q(n, "binary", group=g, label=n, group_rank=i, description="", resolution_criteria="")
 post("group", group=g)
+# "child, if the condition resolves yes / no"
+parent, child = q("condition", "binary", **text), q("child", "binary", **text)
+post("condition", parent)
+post("child", child)
+post("conditional", conditional=Conditional.objects.create(condition=parent, condition_child=child,
+     question_yes=q("if yes", "binary", **text), question_no=q("if no", "binary", **text)))
 print("TOKEN", key.key)
