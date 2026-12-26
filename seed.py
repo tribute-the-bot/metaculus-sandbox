@@ -48,6 +48,7 @@ post("group", group=g)
 parent, child = q("condition", "binary", **text), q("child", "binary", **text)
 post("condition", parent)
 post("child", child)
-post("conditional", conditional=Conditional.objects.create(condition=parent, condition_child=child,
+# high id: clients (forecasting-tools) use it as the question id, it must not collide with one
+post("conditional", conditional=Conditional.objects.create(id=900001, condition=parent, condition_child=child,
      question_yes=q("if yes", "binary", **text), question_no=q("if no", "binary", **text)))
 print("TOKEN", key.key)

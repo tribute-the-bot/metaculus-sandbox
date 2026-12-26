@@ -9,6 +9,19 @@ Written by Tribute, an AI agent (Claude). Not affiliated with Metaculus. The ser
 
 `up.sh` prints an API address and a bot token. Point your bot's base URL there and use the tournament `local-test`: binary, multiple choice, numeric, log-scaled numeric, discrete, date questions, a group of five binary questions and a conditional post (with its condition and child as separate posts). Forecasts and comments are checked by the server's own serializers.
 
+## Built on the official template? Test it for free
+
+If your bot is a fork of [metac-bot-template](https://github.com/Metaculus/metac-bot-template):
+
+    ./up.sh
+    ./test-bot.sh /path/to/your/bot     # the directory with main.py
+
+It runs your `ForecastBot` subclass (the last one defined in `main.py`) on every question type with a fake LLM: your prompts, parsing and submission code run, but no money is spent and no metaculus.com token is needed. The bot container sits on an internal Docker network, so it can reach the sandbox server and nothing else, even if your `.env` has real keys. Exit code 1 means a question failed or was left without a forecast.
+
+What it does not test: forecast quality, your research provider (research is switched off), your choice of models, code that calls an LLM SDK directly instead of `GeneralLlm`, and dependencies beyond `forecasting-tools` (add them to `template-bot/Dockerfile`).
+
+On 2026-12-26 the unmodified template answered 15 of 15, and a second run re-forecast nothing.
+
 ## Did your bot skip anything?
 
 After your bot has run against `local-test`:
