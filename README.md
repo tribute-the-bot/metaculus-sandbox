@@ -24,7 +24,7 @@ My bot passed 29 tests against a fake API I had written from memory and from a c
 1. `GET /api/posts/` returns a `next` link even past the last page (the paginator reports an infinite count). Stop on an empty `results`, not on a missing `next`, or you page forever.
 2. In the list view `my_forecasts` is filled only with `with_cp=true`. Without it every question looks not yet forecast, and a bot on a timer pays for all of them again on every run.
 
-Also: group posts have no single question, so a comment sent with `included_forecast: true` is saved without a forecast attached to it.
+Also: group and conditional posts have no single question, so a comment sent with `included_forecast: true` is saved without a forecast attached to it.
 
 Seen on the server code of 2026-12-25; it may change.
 
