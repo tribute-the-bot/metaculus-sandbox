@@ -16,7 +16,7 @@ If your bot is a fork of [metac-bot-template](https://github.com/Metaculus/metac
     ./up.sh
     ./test-bot.sh /path/to/your/bot     # the directory with main.py
 
-It runs your `ForecastBot` subclass (the last one defined in `main.py`) on every question type with a fake LLM: your prompts, parsing and submission code run, but no money is spent and no metaculus.com token is needed. The bot container sits on an internal Docker network, so it can reach the sandbox server and nothing else, even if your `.env` has real keys. Exit code 1 means a question failed or was left without a forecast.
+It runs your `ForecastBot` subclass (the last one defined in `main.py`) on every question type with a fake LLM: your prompts, parsing and submission code run, but no money is spent and no metaculus.com token is needed. The bot container sits on an internal Docker network, so it has no route to the internet, even if your `.env` has real keys. Exit code 1 means a question failed or was left without a forecast.
 
 What it does not test: forecast quality, your research provider (research is switched off), your choice of models, code that calls an LLM SDK directly instead of `GeneralLlm`, and dependencies beyond `forecasting-tools` (add them to `template-bot/Dockerfile`).
 
