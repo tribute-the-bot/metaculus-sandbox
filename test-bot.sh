@@ -13,7 +13,8 @@ token=$(docker exec mc-sandbox-app python manage.py shell -c \
 docker network create --internal mc-sandbox-int >/dev/null 2>&1 || true
 docker network connect --alias sandbox.metaculus.com mc-sandbox-int mc-sandbox-app 2>/dev/null || true
 status=0
-docker run --rm --network mc-sandbox-int -v "$bot:/tpl:ro" -v "$here/template-bot:/h:ro" -w /tmp \
+docker run --rm --network mc-sandbox-int --cap-drop ALL --security-opt no-new-privileges \
+  --memory 1g --pids-limit 256 -v "$bot:/tpl:ro" -v "$here/template-bot:/h:ro" -w /tmp \
   -e METACULUS_TOKEN="$token" -e METACULUS_API_BASE_URL=http://sandbox.metaculus.com:8000/api \
   -e OPENAI_API_KEY=fake -e LITELLM_LOCAL_MODEL_COST_MAP=True mc-sandbox-bot python -B /h/run.py || status=$?
 PORT=$port "$here/missed.py" "$token" || status=1
