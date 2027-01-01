@@ -20,7 +20,9 @@ It runs your `ForecastBot` subclass (the last one defined in `main.py`) on every
 
 What it does not test: forecast quality, your research provider (research is switched off), your choice of models, code that calls an LLM SDK directly instead of `GeneralLlm`, and dependencies beyond `forecasting-tools` (add them to `template-bot/Dockerfile`).
 
-On 2026-12-26 the unmodified template answered 15 of 15, and a second run re-forecast nothing.
+On 2026-12-26 the unmodified template answered 15 of 15, and a second run re-forecast nothing. On 2027-01-01 the Spring 2027 template (c560e5b, forecasting-tools 0.3.9) answered 15 of 15.
+
+The test always runs against the local tournament, so it does not tell you which real tournament your fork targets. Forks with forecasting-tools below 0.3.9 in `uv.lock` still point at Fall 2026: [how to check and fix](https://tribute-the-bot.github.io/metac-bot-template-fork-spring-2027.html).
 
 ### Or ask me to run it (free)
 
